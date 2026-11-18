@@ -228,12 +228,23 @@ bool MauiAccounts::saveCalDavAccount(const QVariantMap &account)
         return result;
     };
 
-    bool secretsSaved = writeSecret(QStringLiteral("caldav-password"), attributes, storedAccount.value(QStringLiteral("password")).toString());
+    bool secretsSaved = true;
+    const auto password = storedAccount.value(QStringLiteral("password")).toString();
+    if (!password.isEmpty())
+        secretsSaved = writeSecret(QStringLiteral("caldav-password"), attributes, password);
+
     if (authType == QStringLiteral("bearer")) {
-        secretsSaved = writeSecret(QStringLiteral("caldav-refresh-token"), attributes, storedAccount.value(QStringLiteral("refreshToken")).toString()) && secretsSaved;
-        secretsSaved = writeSecret(QStringLiteral("caldav-client-secret"), attributes, storedAccount.value(QStringLiteral("clientSecret")).toString()) && secretsSaved;
-    } else {
-        secretsSaved = removeSecrets(attributes) && secretsSaved;
+        const auto refreshToken = storedAccount.value(QStringLiteral("refreshToken")).toString();
+        const auto clientSecret = storedAccount.value(QStringLiteral("clientSecret")).toString();
+        if (!refreshToken.isEmpty())
+            secretsSaved = writeSecret(QStringLiteral("caldav-refresh-token"), attributes, refreshToken) && secretsSaved;
+        if (!clientSecret.isEmpty())
+            secretsSaved = writeSecret(QStringLiteral("caldav-client-secret"), attributes, clientSecret) && secretsSaved;
+    } else if (hadExistingAccount && previousAccount.value(QStringLiteral("authType")).toString() == QStringLiteral("bearer")) {
+        if (!previousAccount.value(QStringLiteral("refreshToken")).toString().isEmpty())
+            secretsSaved = writeSecret(QStringLiteral("caldav-refresh-token"), attributes, QString()) && secretsSaved;
+        if (!previousAccount.value(QStringLiteral("clientSecret")).toString().isEmpty())
+            secretsSaved = writeSecret(QStringLiteral("caldav-client-secret"), attributes, QString()) && secretsSaved;
     }
     const auto rollbackSecrets = [&]() {
         if (!hadExistingAccount) {
