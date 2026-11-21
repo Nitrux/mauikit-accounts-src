@@ -83,3 +83,18 @@ install(FILES
     ${CMAKE_CURRENT_BINARY_DIR}/accounts_export.h
     DESTINATION ${KDE_INSTALL_INCLUDEDIR}/MauiKit${MAUI_MAJOR_VERSION}/Accounts
     COMPONENT Devel)
+
+target_precompile_headers(MauiKitAccounts${MAUI_MAJOR_VERSION} PRIVATE
+    <QDebug>
+    <QFileInfo>
+    <QObject>
+    <QString>
+)
+
+target_precompile_headers(MauiKitAccounts${MAUI_MAJOR_VERSION}plugin PRIVATE
+    <QDebug>
+    <QFileInfo>
+    <QGuiApplication>
+    <QQmlEngine>
+    <QQuickWindow>
+)
