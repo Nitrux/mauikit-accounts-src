@@ -57,6 +57,22 @@ Maui.PopupPage
     Maui.InfoDialog
     {
         id: _removeDialog
+        padding: 0
+        spacing: Maui.Style.space.small
+        width: parent ? Math.min(implicitWidth, parent.width - leftMargin - rightMargin) : implicitWidth
+        height: parent ? Math.min(implicitHeight, parent.height - topMargin - bottomMargin) : implicitHeight
+        Binding
+        {
+            target: _removeDialog.contentItem
+            property: "rightPadding"
+            value: Maui.Style.contentMargins + _removeDialog.contentItem.effectiveScrollBarWidth
+        }
+        Binding
+        {
+            target: _removeDialog.footer
+            property: "padding"
+            value: Maui.Style.contentMargins
+        }
 
         title: i18nd("mauikitaccounts","Remove Account")
         message: i18nd("mauikitaccounts","Are you sure you want to remove this account?")
