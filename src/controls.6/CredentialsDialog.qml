@@ -87,12 +87,9 @@ Maui.PopupPage
         Layout.preferredHeight: Maui.Style.iconSizes.huge
         Layout.margins: Maui.Style.space.medium
         
-        sourceComponent:  Image
+        sourceComponent: Maui.Icon
         {
-            sourceSize.width: width
-            sourceSize.height: height
-            
-            source: "qrc:/assets/opendesktop.png"
+            source: "folder-cloud"
         }
     }
     

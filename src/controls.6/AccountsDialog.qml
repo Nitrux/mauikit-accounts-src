@@ -97,7 +97,7 @@ Maui.PopupPage
         MenuItem
         {
             text: i18nd("mauikitaccounts","Remove...")
-            Maui.Theme.textColor: Maui.Theme.negativeTextColor
+            Maui.Theme.textColor: control.Maui.Theme.negativeTextColor
 
             onTriggered: _removeDialog.open()
         }
@@ -143,7 +143,6 @@ Maui.PopupPage
         }
         
             holder.visible: _listView.count == 0
-            anchors.fill: parent
             holder.emoji: "qrc:/assets/dialog-information.svg"
             holder.title: i18nd("mauikitaccounts","No accounts yet!")
             holder.body: i18nd("mauikitaccounts","Start adding new accounts to sync your files, music, contacts, images, notes, etc...")
