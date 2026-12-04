@@ -110,8 +110,10 @@ Maui.PopupPage
     Maui.TextField
     {
         id: _userField
+        Maui.Controls.title: i18nd("mauikitaccounts", "Username")
+        Maui.Controls.subtitle: i18nd("mauikitaccounts", "Login name for the account.")
         Layout.fillWidth: true
-        placeholderText: i18nd("mauikitaccounts","Username")
+        placeholderText: i18nd("mauikitaccounts", "Enter your username")
         icon.source: "im-user"
         inputMethodHints: Qt.ImhNoAutoUppercase | Qt.ImhSensitiveData
     }
@@ -119,17 +121,21 @@ Maui.PopupPage
     Maui.PasswordField
     {
         id: _passwordField
+        Maui.Controls.title: i18nd("mauikitaccounts", "Password")
+        Maui.Controls.subtitle: i18nd("mauikitaccounts", "Password used to authenticate with the server.")
         Layout.fillWidth: true
-        placeholderText: i18nd("mauikitaccounts","Password")
+        placeholderText: i18nd("mauikitaccounts", "Enter your password")
     }
     
     Maui.TextField
     {
         id: _serverField
+        Maui.Controls.title: i18nd("mauikitaccounts", "Server address")
+        Maui.Controls.subtitle: i18nd("mauikitaccounts", "WebDAV address of the account server.")
         visible: customServer
         icon.source: "link"
         Layout.fillWidth: true
-        placeholderText: i18nd("mauikitaccounts","Server address")
+        placeholderText: i18nd("mauikitaccounts", "https://example.com/remote.php/webdav/")
         inputMethodHints: Qt.ImhUrlCharactersOnly | Qt.ImhNoAutoUppercase
         text: customServer ? "" : "https://cloud.opendesktop.cc/cloud/remote.php/webdav/"
     }

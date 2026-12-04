@@ -57,6 +57,16 @@ Maui.PopupPage
     Maui.InfoDialog
     {
         id: _removeDialog
+        implicitWidth: Maui.Style.units.gridUnit * 22
+        Binding
+        {
+            target: _removeDialog.footer.contentItem
+            property: "layoutDirection"
+            value: Qt.RightToLeft
+        }
+        template.iconSource: "edit-delete"
+        template.iconSizeHint: 32
+        template.iconVisible: true
         padding: 0
         spacing: Maui.Style.space.small
         width: parent ? Math.min(implicitWidth, parent.width - leftMargin - rightMargin) : implicitWidth
