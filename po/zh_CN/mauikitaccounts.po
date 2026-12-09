@@ -1,7 +1,8 @@
+#
 msgid ""
 msgstr ""
 "Project-Id-Version: kdeorg\n"
-"Report-Msgid-Bugs-To: https://bugs.kde.org\n"
+"Report-Msgid-Bugs-To: https://github.com/Nitrux/mauikit-accounts-src/issues\n"
 "POT-Creation-Date: 2025-11-17 11:51+0000\n"
 "PO-Revision-Date: 2024-04-22 16:06\n"
 "Last-Translator: \n"
@@ -11,80 +12,123 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Crowdin-Project: kdeorg\n"
-"X-Crowdin-Project-ID: 269464\n"
-"X-Crowdin-Language: zh-CN\n"
 "X-Crowdin-File: /kf6-trunk/messages/mauikit-accounts/mauikitaccounts.pot\n"
 "X-Crowdin-File-ID: 56942\n"
+"X-Crowdin-Language: zh-CN\n"
+"X-Crowdin-Project: kdeorg\n"
+"X-Crowdin-Project-ID: 269464\n"
+"X-Generator: TolkTolk\n"
+
+#: src/controls.6/AccountsMenuItem.qml:100
+msgid "Accounts"
+msgstr "账户"
 
 #: src/controls.6/AccountsDialog.qml:53
-#, kde-format
 msgid "Add"
 msgstr "添加"
 
-#: src/controls.6/AccountsDialog.qml:61
-#, kde-format
-msgid "Remove Account"
-msgstr "移除账户"
-
-#: src/controls.6/AccountsDialog.qml:62
-#, kde-format
+#: src/controls.6/AccountsDialog.qml:88
 msgid "Are you sure you want to remove this account?"
 msgstr "您确定要移除此帐户吗？"
 
-#: src/controls.6/AccountsDialog.qml:82
-#, kde-format
-msgid "Remove..."
-msgstr "移除..."
+#: src/controls.6/CredentialsDialog.qml:147
+msgid "Custom server"
+msgstr "自定义服务器"
 
-#: src/controls.6/AccountsDialog.qml:132
-#, kde-format
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["69a17cd6cd42755ae3d49a57b5147c6389f6eb1cb29332e1f5a4073fca877b94",
+# "contextual:c63d451abd4d8523ef92697bfa611bda44fa68d1f851d7bc5f2ee8cbcbfa3b62"]]
+#: src/controls.6/CredentialsDialog.qml:127
+msgid "Enter your password"
+msgstr "输入您的密码"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["75e37cef4aad25bdf67d17be0938fecb7531664c1ea7a8ac73a7bfd46aad7840",
+# "contextual:a4dc1bf4eced084350a9e640635470a82ad200254c15687e5ebdaaca95c4bcbe"]]
+#: src/controls.6/CredentialsDialog.qml:116
+msgid "Enter your username"
+msgstr "输入您的用户名"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["06f7369b21767fdb25add8f926b9dcb6ed620c2aca121f8da35c88121ba185de",
+# "contextual:5c7570b1cb347545d8a7be9c8117c59d15784f989bb8dc2373b447c48f6f427b"]]
+#: src/controls.6/CredentialsDialog.qml:114
+msgid "Login name for the account."
+msgstr "账户的登录名称"
+
+#: src/controls.6/AccountsDialog.qml:157
 msgid "No accounts yet!"
 msgstr "尚未添加任何账户!"
 
-#: src/controls.6/AccountsDialog.qml:133
-#, kde-format
+#: src/controls.6/CredentialsDialog.qml:124
+msgid "Password"
+msgstr "密码"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["67f00641b310834c4a68e8064261c9b70391bb60067a776d946bbb13c2ff53b7",
+# "contextual:bcbd0695dec090965857ec9575747b7b29752d06dbbd6e4d10cb8fe6811d29ce"]]
+#: src/controls.6/CredentialsDialog.qml:125
+msgid "Password used to authenticate with the server."
+msgstr "用于与服务器进行身份验证的密码"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["2f9daa828907b93ff8a00d41a16828e0c6388bf3a95dadf816c8ee9c3bdac37d",
+# "contextual:4e227f76ca5a67736dab58368998de2f2bc7dd3a637502fb449371898b6760db"]]
+#: src/controls.6/AccountsDialog.qml:91
+msgid "Remove"
+msgstr "删除"
+
+#: src/controls.6/AccountsDialog.qml:87
+msgid "Remove Account"
+msgstr "移除账户"
+
+#: src/controls.6/AccountsDialog.qml:109
+msgid "Remove..."
+msgstr "移除..."
+
+#: src/controls.6/CredentialsDialog.qml:133
+msgid "Server address"
+msgstr "服务器地址"
+
+#: src/controls.6/CredentialsDialog.qml:75
+msgid "Sign in"
+msgstr "登录"
+
+#: src/controls.6/CredentialsDialog.qml:68
+msgid "Sign up"
+msgstr "注册"
+
+#: src/controls.6/AccountsDialog.qml:158
 msgid ""
 "Start adding new accounts to sync your files, music, contacts, images, "
 "notes, etc..."
 msgstr "开始添加新账户，以同步您的文件、音乐、联系人、图片、笔记等..."
 
-#: src/controls.6/AccountsMenuItem.qml:100
-#, kde-format
-msgid "Accounts"
-msgstr "账户"
-
-#: src/controls.6/CredentialsDialog.qml:68
-#, kde-format
-msgid "Sign up"
-msgstr "注册"
-
-#: src/controls.6/CredentialsDialog.qml:75
-#, kde-format
-msgid "Sign in"
-msgstr "登录"
-
-#: src/controls.6/CredentialsDialog.qml:117
-#, kde-format
+#: src/controls.6/CredentialsDialog.qml:113
 msgid "Username"
 msgstr "用户名"
 
-#: src/controls.6/CredentialsDialog.qml:126
-#, kde-format
-msgid "Password"
-msgstr "密码"
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["f935977a6255a3d41084f7c343cb68ceac2768ceca097c66e1b3bc0b17b7e033",
+# "contextual:811563cf5262e84f3c109c88bb82c3f4f345d638c8553c78ee0ca05b0c12b3aa"]]
+#: src/controls.6/CredentialsDialog.qml:134
+msgid "WebDAV address of the account server."
+msgstr "账户服务器的WebDAV地址"
 
-#: src/controls.6/CredentialsDialog.qml:135
-#, kde-format
-msgid "Server address"
-msgstr "服务器地址"
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["4c28e357a2b10c1b49dd239ed76cbf3aa2a0dc8ec018c425f5152679ed54a3f2",
+# "contextual:cc9e3d107bf1de8c23d067af78a9bc64bc3b4c09d9433bd83f8965ac4d765d2f"]]
+#: src/controls.6/CredentialsDialog.qml:138
+msgid "https://example.com/remote.php/webdav/"
+msgstr "https://example.com/remote.php/webdav/"
 
-#: src/controls.6/CredentialsDialog.qml:144
-#, kde-format
+#: src/controls.6/CredentialsDialog.qml:147
 msgid "opendesktop"
 msgstr "opendesktop"
-
-#: src/controls.6/CredentialsDialog.qml:144
-#, kde-format
-msgid "Custom server"
-msgstr "自定义服务器"

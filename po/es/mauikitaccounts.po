@@ -7,7 +7,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: mauikitaccounts\n"
-"Report-Msgid-Bugs-To: https://bugs.kde.org\n"
+"Report-Msgid-Bugs-To: https://github.com/Nitrux/mauikit-accounts-src/issues\n"
 "POT-Creation-Date: 2025-11-17 11:51+0000\n"
 "PO-Revision-Date: 2022-11-11 04:22+0100\n"
 "Last-Translator: Eloy Cuadra <ecuadra@eloihr.net>\n"
@@ -16,36 +16,110 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Lokalize 22.08.3\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: TolkTolk\n"
 
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["7c1ca4e97e0771750906879bc6c9dabc0574c941e6193b3e85b513677285894b",
+# "contextual:c52a2a182c812534ba162bcdbef44cc2ea1c8286e10e231092fc1f19585492b4"]]
+#: src/controls.6/AccountsMenuItem.qml:100
+msgid "Accounts"
+msgstr "Cuentas"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["7542a5e800f9280a797d6cf866857347bb5719eec65e73aca17bb334a3b9b047",
+# "contextual:8ad270f97c545e9571b83fc4da6fe526487610b7818db44de0f86763b36e1498"]]
 #: src/controls.6/AccountsDialog.qml:53
-#, kde-format
 msgid "Add"
 msgstr "Añadir"
 
-#: src/controls.6/AccountsDialog.qml:61
-#, kde-format
-msgid "Remove Account"
-msgstr "Eliminar cuenta"
-
-#: src/controls.6/AccountsDialog.qml:62
-#, kde-format
+#: src/controls.6/AccountsDialog.qml:88
 msgid "Are you sure you want to remove this account?"
 msgstr "¿Seguro que quiere eliminar esta cuenta?"
 
-#: src/controls.6/AccountsDialog.qml:82
-#, kde-format
-msgid "Remove..."
-msgstr "Eliminar..."
+#: src/controls.6/CredentialsDialog.qml:147
+msgid "Custom server"
+msgstr "Servidor personalizado"
 
-#: src/controls.6/AccountsDialog.qml:132
-#, kde-format
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["63246a44e4ee98fff0337cf9b9404f5b68816d962ccec9e7e610c1098ec91286",
+# "contextual:6639037ce2927121cfd84f238c97dc37e35b8f3f9d8953527786d15881077aca"]]
+#: src/controls.6/CredentialsDialog.qml:127
+msgid "Enter your password"
+msgstr "Ingrese su contraseña"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["356c264aef186b5f0ec3a29122fad9a647bd2ee5ee8e426e2163cbf19dc6f526",
+# "contextual:a1156c0a72a8f82356d279fdd01ec7b442b1396e15d739ec8417f482b087b618"]]
+#: src/controls.6/CredentialsDialog.qml:116
+msgid "Enter your username"
+msgstr "Ingrese su nombre de usuario"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["81984e070a5aaba5281f5ac47eb2e093fd5f97a8edb082458ae129ab7314fe8c",
+# "contextual:f155b3832160ad4d194dd03471a445667606f3796362781dc362b28b951a3dd8"]]
+#: src/controls.6/CredentialsDialog.qml:114
+msgid "Login name for the account."
+msgstr "Nombre de inicio de sesión de la cuenta"
+
+#: src/controls.6/AccountsDialog.qml:157
 msgid "No accounts yet!"
 msgstr "Todavía no hay cuentas."
 
-#: src/controls.6/AccountsDialog.qml:133
-#, kde-format
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["a389a638dec32538f55b0c8dc5c84f84aad65bcd5aacd5f05d36f30b71271a6b",
+# "contextual:74b271c748e8699ad68084a695f061668e3f9a25e91a3ec281f726427e4ad2bc"]]
+#: src/controls.6/CredentialsDialog.qml:124
+msgid "Password"
+msgstr "Contraseña"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["ee2b997b5b3cdbb1c092f493bf733af4ae19973489762cedf59a27482738a57d",
+# "contextual:e686a3522517373d27289a23594d343ab96eb8699d2f44170148867150f9edf4"]]
+#: src/controls.6/CredentialsDialog.qml:125
+msgid "Password used to authenticate with the server."
+msgstr "Contraseña utilizada para autenticarse en el servidor"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["c9894cf002f90bd0be9020b50e743b226ff5d54ec8ffc87bf7d7a675d47561a9",
+# "contextual:3fc3de42d61af4b302ca629d562e8d20496943b1da6eaea6e05a1da1c44d4025"]]
+#: src/controls.6/AccountsDialog.qml:91
+msgid "Remove"
+msgstr "Eliminar"
+
+#: src/controls.6/AccountsDialog.qml:87
+msgid "Remove Account"
+msgstr "Eliminar cuenta"
+
+#: src/controls.6/AccountsDialog.qml:109
+msgid "Remove..."
+msgstr "Eliminar..."
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["d404f9ec737c94befdac8f9e6cb34ad93cf248516ad5124290f05fa172162088",
+# "contextual:889e660e30345a86d26ff836b6fb3f9d78e9a71d20c2b648393198d72938363d"]]
+#: src/controls.6/CredentialsDialog.qml:133
+msgid "Server address"
+msgstr "Dirección del servidor"
+
+#: src/controls.6/CredentialsDialog.qml:75
+msgid "Sign in"
+msgstr "Iniciar sesión"
+
+#: src/controls.6/CredentialsDialog.qml:68
+msgid "Sign up"
+msgstr "Cerrar sesión"
+
+#: src/controls.6/AccountsDialog.qml:158
 msgid ""
 "Start adding new accounts to sync your files, music, contacts, images, "
 "notes, etc..."
@@ -53,45 +127,33 @@ msgstr ""
 "Empiece añadiendo nuevas cuentas para sincronizar sus archivos, música, "
 "contactos, imágenes, notas..."
 
-#: src/controls.6/AccountsMenuItem.qml:100
-#, kde-format
-msgid "Accounts"
-msgstr "Cuentas"
-
-#: src/controls.6/CredentialsDialog.qml:68
-#, kde-format
-msgid "Sign up"
-msgstr "Cerrar sesión"
-
-#: src/controls.6/CredentialsDialog.qml:75
-#, kde-format
-msgid "Sign in"
-msgstr "Iniciar sesión"
-
-#: src/controls.6/CredentialsDialog.qml:117
-#, kde-format
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["9dbc56a187da5c33c47d4f19b3a4f1adf96e2be212a880f796531b2ea60703d6",
+# "contextual:a8320c33966f2950f5b2af2a2afe70ee692c3771133489b86bc339a18e22a1a0"]]
+#: src/controls.6/CredentialsDialog.qml:113
 msgid "Username"
 msgstr "Nombre de usuario"
 
-#: src/controls.6/CredentialsDialog.qml:126
-#, kde-format
-msgid "Password"
-msgstr "Contraseña"
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["5d79a06ac45a2a7ee3ee8a00e7a962c37a936c3aa55e79c55c81143c490f68f0",
+# "contextual:2c6cb8e17eb9d1c7fd2bee194b5ae02143727eee579612b058a31db492f7ca86"]]
+#: src/controls.6/CredentialsDialog.qml:134
+msgid "WebDAV address of the account server."
+msgstr "Dirección WebDAV del servidor de la cuenta"
 
-#: src/controls.6/CredentialsDialog.qml:135
-#, kde-format
-msgid "Server address"
-msgstr "Dirección del servidor"
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["4c28e357a2b10c1b49dd239ed76cbf3aa2a0dc8ec018c425f5152679ed54a3f2",
+# "contextual:03e7397758752cae3531914ef9e01c892c8db9a49ebbb5ab89623bacd5955ae8"]]
+#: src/controls.6/CredentialsDialog.qml:138
+msgid "https://example.com/remote.php/webdav/"
+msgstr "https://example.com/remote.php/webdav/"
 
-#: src/controls.6/CredentialsDialog.qml:144
-#, kde-format
+#: src/controls.6/CredentialsDialog.qml:147
 msgid "opendesktop"
 msgstr "opendesktop"
-
-#: src/controls.6/CredentialsDialog.qml:144
-#, kde-format
-msgid "Custom server"
-msgstr "Servidor personalizado"
 
 #~ msgid "New Account"
 #~ msgstr "Nueva cuenta"

@@ -1,0 +1,103 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the mauikit-accounts-src package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: mauikit-accounts-src\n"
+"Report-Msgid-Bugs-To: https://github.com/Nitrux/mauikit-accounts-src/issues\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=CHARSET\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: src/controls.6/AccountsMenuItem.qml:100
+msgid "Accounts"
+msgstr ""
+
+#: src/controls.6/AccountsDialog.qml:53
+msgid "Add"
+msgstr ""
+
+#: src/controls.6/AccountsDialog.qml:88
+msgid "Are you sure you want to remove this account?"
+msgstr ""
+
+#: src/controls.6/CredentialsDialog.qml:147
+msgid "Custom server"
+msgstr ""
+
+#: src/controls.6/CredentialsDialog.qml:127
+msgid "Enter your password"
+msgstr ""
+
+#: src/controls.6/CredentialsDialog.qml:116
+msgid "Enter your username"
+msgstr ""
+
+#: src/controls.6/CredentialsDialog.qml:114
+msgid "Login name for the account."
+msgstr ""
+
+#: src/controls.6/AccountsDialog.qml:157
+msgid "No accounts yet!"
+msgstr ""
+
+#: src/controls.6/CredentialsDialog.qml:124
+msgid "Password"
+msgstr ""
+
+#: src/controls.6/CredentialsDialog.qml:125
+msgid "Password used to authenticate with the server."
+msgstr ""
+
+#: src/controls.6/AccountsDialog.qml:91
+msgid "Remove"
+msgstr ""
+
+#: src/controls.6/AccountsDialog.qml:87
+msgid "Remove Account"
+msgstr ""
+
+#: src/controls.6/AccountsDialog.qml:109
+msgid "Remove..."
+msgstr ""
+
+#: src/controls.6/CredentialsDialog.qml:133
+msgid "Server address"
+msgstr ""
+
+#: src/controls.6/CredentialsDialog.qml:75
+msgid "Sign in"
+msgstr ""
+
+#: src/controls.6/CredentialsDialog.qml:68
+msgid "Sign up"
+msgstr ""
+
+#: src/controls.6/AccountsDialog.qml:158
+msgid ""
+"Start adding new accounts to sync your files, music, contacts, images, "
+"notes, etc..."
+msgstr ""
+
+#: src/controls.6/CredentialsDialog.qml:113
+msgid "Username"
+msgstr ""
+
+#: src/controls.6/CredentialsDialog.qml:134
+msgid "WebDAV address of the account server."
+msgstr ""
+
+#: src/controls.6/CredentialsDialog.qml:138
+msgid "https://example.com/remote.php/webdav/"
+msgstr ""
+
+#: src/controls.6/CredentialsDialog.qml:147
+msgid "opendesktop"
+msgstr ""
