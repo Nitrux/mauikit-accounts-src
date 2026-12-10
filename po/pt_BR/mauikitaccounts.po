@@ -37,7 +37,7 @@ msgstr "Servidor personalizado"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["ca62415e502fd50e736aa30dd10e1a52fdcb8d0ad926f682bc7e07fc2318098c",
-# "contextual:6c0f07e7db422a419f7c9080652877a296c744bc6a0146e1e3af113b8154297c"]]
+# "contextual:502f0ed5f084d77f24c158387a1de117a430aa1b979f34a35ff1d2f0294722cb"]]
 #: src/controls.6/CredentialsDialog.qml:127
 msgid "Enter your password"
 msgstr "Insira sua senha"
@@ -45,18 +45,18 @@ msgstr "Insira sua senha"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["c305918fbcb6aec46f273fabbaef15ebcea3d67fe8f33490e759ad67af54312b",
-# "contextual:9de94513aaa2faddf1e7cfb617eb0cca775e79abbff8b752ccca50f060e1659c"]]
+# "contextual:b0942c29e617c42634b094c4104e146c0e50279e3307cd009cd9040c6197d64e"]]
 #: src/controls.6/CredentialsDialog.qml:116
 msgid "Enter your username"
 msgstr "Insira seu nome de usuário"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["0b6f0056c3ea0151595727ef37d348bae1e3715696aae39ed6be1174fb3e5fa9",
-# "contextual:34f2f1088a29e364ff61c6b46eed62d1a1feb7f8b86df6b7fa3dda6d0af51525"]]
+# [["b81350a3c2ba3ddf5c40a4db9b7c53aab21eeb68a0ed54e382fd3462ef3719b6",
+# "contextual:802bbcb4a686d8dc4c77bfd0fd11daed5f907847c461a46bf45850e02d7c0de8"]]
 #: src/controls.6/CredentialsDialog.qml:114
 msgid "Login name for the account."
-msgstr "Nome de login da conta"
+msgstr "Nome de login para a conta."
 
 #: src/controls.6/AccountsDialog.qml:157
 msgid "No accounts yet!"
@@ -68,16 +68,16 @@ msgstr "Senha"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["3d86a3b7b4eded8c1ef6dea346543ace96bdaf9d7aa32c349ea2e212eda270e3",
-# "contextual:ce60c7f51643e00a4040d3fdfeac1959277ec3519670998bf231786340923d3a"]]
+# [["922967ba40938a2a264671e1e9c73bc5e161dcbfcc3fb953ffdc2d4ee21f8fee",
+# "contextual:881dbeb9d35988c5ee7e1a4a6efd1a9dc89612bef2dbeebd64278f385d8d109e"]]
 #: src/controls.6/CredentialsDialog.qml:125
 msgid "Password used to authenticate with the server."
-msgstr "Senha usada para autenticação no servidor"
+msgstr "Senha usada para autenticação no servidor."
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["a3037dc71a43fa40bb1e03b5844b83474819caeffa882d2e7793e31daf092939",
-# "contextual:1ee0b2c8d31147227d32586cd73e5eff4127a30949e7d20b67328469d6d0710e"]]
+# "contextual:e6886851d7c2b5bb32af7f6ab12249305149117a0f775f4366364f096cb81e3d"]]
 #: src/controls.6/AccountsDialog.qml:91
 msgid "Remove"
 msgstr "Remover"
@@ -116,16 +116,16 @@ msgstr "Nome de usuário"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["f9d57a1ff36f10362df7a01622ce707fe767412dda12b534adc31fc5a2e2257d",
-# "contextual:79f1aaa8c4205814279b9336395c5a6fe00d5c710561a52f7ce0af1351c6adbd"]]
+# [["12a016df9d00e89406dc70b9a8e44b92ac8dd3f12d17bff061904db599cf43d0",
+# "contextual:e4a5f0060724c9ae98a8fbfac0dd14d0949b02a4c3763adb823edc63d92f710a"]]
 #: src/controls.6/CredentialsDialog.qml:134
 msgid "WebDAV address of the account server."
-msgstr "Endereço WebDAV do servidor da conta"
+msgstr "Endereço WebDAV do servidor de contas."
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["4c28e357a2b10c1b49dd239ed76cbf3aa2a0dc8ec018c425f5152679ed54a3f2",
-# "contextual:73ba3064cb87c71300c274cf151425cc45dd189476e0e21662bce01706d4f576"]]
+# "contextual:981dc24ed6565d96bc6a6fd4426c5448029edb64767bf3620fd1c6c9364d8bd0"]]
 #: src/controls.6/CredentialsDialog.qml:138
 msgid "https://example.com/remote.php/webdav/"
 msgstr "https://example.com/remote.php/webdav/"

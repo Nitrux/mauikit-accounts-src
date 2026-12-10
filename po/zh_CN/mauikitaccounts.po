@@ -38,7 +38,7 @@ msgstr "自定义服务器"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["69a17cd6cd42755ae3d49a57b5147c6389f6eb1cb29332e1f5a4073fca877b94",
-# "contextual:c63d451abd4d8523ef92697bfa611bda44fa68d1f851d7bc5f2ee8cbcbfa3b62"]]
+# "contextual:dd78dfd020d7d50ec1e2be97a02d36cee3e97d49bfacd1881b9fe70757afb864"]]
 #: src/controls.6/CredentialsDialog.qml:127
 msgid "Enter your password"
 msgstr "输入您的密码"
@@ -46,18 +46,18 @@ msgstr "输入您的密码"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["75e37cef4aad25bdf67d17be0938fecb7531664c1ea7a8ac73a7bfd46aad7840",
-# "contextual:a4dc1bf4eced084350a9e640635470a82ad200254c15687e5ebdaaca95c4bcbe"]]
+# "contextual:f88eba6e6bc84038ad79188af603984361611f92fd735a8eebeb5b0a20dcc4c9"]]
 #: src/controls.6/CredentialsDialog.qml:116
 msgid "Enter your username"
 msgstr "输入您的用户名"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["06f7369b21767fdb25add8f926b9dcb6ed620c2aca121f8da35c88121ba185de",
-# "contextual:5c7570b1cb347545d8a7be9c8117c59d15784f989bb8dc2373b447c48f6f427b"]]
+# [["efaba26b409db918b1e6d27c82586e24ce53ede799fc4e109c07e9e6bb032f9b",
+# "contextual:ebe398b1d2dfabc25e4db5d77d27107cde550efb4ab648a656c7415fc923573d"]]
 #: src/controls.6/CredentialsDialog.qml:114
 msgid "Login name for the account."
-msgstr "账户的登录名称"
+msgstr "账户登录名。"
 
 #: src/controls.6/AccountsDialog.qml:157
 msgid "No accounts yet!"
@@ -69,16 +69,16 @@ msgstr "密码"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["67f00641b310834c4a68e8064261c9b70391bb60067a776d946bbb13c2ff53b7",
-# "contextual:bcbd0695dec090965857ec9575747b7b29752d06dbbd6e4d10cb8fe6811d29ce"]]
+# [["d1e41772ca60abc4a13ff0cfb82d82a3a08c01df55ce694dced4fa7a23d36a83",
+# "contextual:3b74a451d26955881e57010634ce9c18aafc0a153fb51ebd9a62f352334dd1a7"]]
 #: src/controls.6/CredentialsDialog.qml:125
 msgid "Password used to authenticate with the server."
-msgstr "用于与服务器进行身份验证的密码"
+msgstr "用于与服务器进行身份验证的密码。"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["2f9daa828907b93ff8a00d41a16828e0c6388bf3a95dadf816c8ee9c3bdac37d",
-# "contextual:4e227f76ca5a67736dab58368998de2f2bc7dd3a637502fb449371898b6760db"]]
+# "contextual:02973b0afb0126b9a4331aedb120c2e201b0ca3a1a1113774506319db0da297f"]]
 #: src/controls.6/AccountsDialog.qml:91
 msgid "Remove"
 msgstr "删除"
@@ -115,16 +115,16 @@ msgstr "用户名"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["f935977a6255a3d41084f7c343cb68ceac2768ceca097c66e1b3bc0b17b7e033",
-# "contextual:811563cf5262e84f3c109c88bb82c3f4f345d638c8553c78ee0ca05b0c12b3aa"]]
+# [["fd6e00ca56d2dcb03a7137e1e27679f479a348dc723cb0ced9381c764ded60e3",
+# "contextual:e8a96f18969ba82c3b955e3a6032e5f968a275a81b9981c4dfdeca5483b1db86"]]
 #: src/controls.6/CredentialsDialog.qml:134
 msgid "WebDAV address of the account server."
-msgstr "账户服务器的WebDAV地址"
+msgstr "账户服务器的WebDAV地址。"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["4c28e357a2b10c1b49dd239ed76cbf3aa2a0dc8ec018c425f5152679ed54a3f2",
-# "contextual:cc9e3d107bf1de8c23d067af78a9bc64bc3b4c09d9433bd83f8965ac4d765d2f"]]
+# "contextual:0830a8acea1ede842b5c15d6295b64cb387a2f5e9cb798421fb98a4a2b772c32"]]
 #: src/controls.6/CredentialsDialog.qml:138
 msgid "https://example.com/remote.php/webdav/"
 msgstr "https://example.com/remote.php/webdav/"
