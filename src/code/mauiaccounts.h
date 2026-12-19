@@ -18,6 +18,9 @@
 
 #pragma once
 #include <QObject>
+#include <memory>
+
+struct _GCancellable;
 
 #include <MauiKit4/Core/mauilist.h>
 
@@ -82,7 +85,10 @@ public Q_SLOTS:
     /** Returns all cloud accounts in the native FMH model representation. */
     FMH::MODEL_LIST getCloudAccounts();
 
-    /** Returns all registered CalDAV accounts. */
+    /** Returns display metadata without reading credentials. */
+    QVariantList cloudAccountMetadata() const;
+
+    /** Returns cached CalDAV metadata; caldavAccountsChanged reports asynchronous updates. */
     QVariantList caldavAccounts();
 
     /** Adds or updates a CalDAV account in persistent account storage. */
@@ -119,6 +125,20 @@ private:
     QVariantMap m_currentAccount;
 
     int m_currentAccountIndex = -1;
+    QVariantList caldavAccountData(bool includeCredentials, const QString &url = QString());
+    void refreshCalDavMetadata();
+    void invalidateCalDavMetadata();
+    QVariantList m_caldavMetadata;
+    quint64 m_caldavRevision = 0;
+    bool m_caldavRequested = false;
+    bool m_caldavLoaded = false;
+    bool m_caldavRunning = false;
+    bool m_shuttingDown = false;
+    std::shared_ptr<_GCancellable> m_caldavCancellation;
+    FMH::MODEL_LIST cloudAccounts(bool includeCredentials);
+    quint64 m_selectionRequest = 0;
+    int m_pendingAccountIndex = -1;
+    QVariantMap m_pendingAccount;
     void setAccounts();
     void migrateLegacySecrets();
 
@@ -140,6 +160,9 @@ Q_SIGNALS:
     /** Emitted when the selected account  index changes. */
     void currentAccountIndexChanged(int index);
 
-    /** Emitted when CalDAV account storage changes. */
+    /** Emitted when CalDAV account metadata changes. */
     void caldavAccountsChanged();
+
+    /** Emitted after persistent CalDAV account data changes. */
+    void caldavAccountsStorageChanged();
 };

@@ -1,6 +1,9 @@
 #include "mauisecretstore.h"
 
 #include <QDebug>
+#include <QCoreApplication>
+#include <QFutureWatcher>
+#include <QtConcurrent>
 #include <QRegularExpression>
 #include <QVector>
 
@@ -131,7 +134,30 @@ MauiSecretStore *MauiSecretStore::instance()
 
 MauiSecretStore::MauiSecretStore(QObject *parent)
     : QObject(parent)
-{}
+{
+    if (auto *app = QCoreApplication::instance())
+        connect(app, &QCoreApplication::aboutToQuit, this, [this]() {
+            m_shuttingDown = true;
+            m_requests.clear();
+            cancel(m_activeCancellation);
+        });
+}
+
+MauiSecretStore::Cancellation MauiSecretStore::makeCancellation()
+{
+    return {g_cancellable_new(), [](GCancellable *cancellation) { g_object_unref(cancellation); }};
+}
+
+void MauiSecretStore::cancel(const Cancellation &cancellation)
+{
+    if (cancellation)
+        g_cancellable_cancel(cancellation.get());
+}
+
+MauiSecretStore::~MauiSecretStore()
+{
+    cancel(m_activeCancellation);
+}
 
 bool MauiSecretStore::available() const
 {
@@ -149,11 +175,11 @@ bool MauiSecretStore::available() const
     return true;
 }
 
-bool MauiSecretStore::save(const QString &application,
+bool MauiSecretStore::saveImpl(const QString &application,
                            const QString &kind,
                            const QVariantMap &attributes,
                            const QString &secret,
-                           const QString &label)
+                           const QString &label, GCancellable *cancellation)
 {
     QVariantMap storedAttributes = attributes;
     storedAttributes.insert(QStringLiteral("application"), application);
@@ -162,7 +188,7 @@ bool MauiSecretStore::save(const QString &application,
         return false;
 
     GError *error = nullptr;
-    auto *service = secret_service_get_sync(SECRET_SERVICE_NONE, nullptr, &error);
+    auto *service = secret_service_get_sync(SECRET_SERVICE_NONE, cancellation, &error);
     if (!service) {
         if (error)
             g_error_free(error);
@@ -178,7 +204,7 @@ bool MauiSecretStore::save(const QString &application,
                                                   SECRET_COLLECTION_DEFAULT,
                                                   itemLabel.toUtf8().constData(),
                                                   value,
-                                                  nullptr,
+                                                  cancellation,
                                                   &error);
 
     secret_value_unref(value);
@@ -186,7 +212,8 @@ bool MauiSecretStore::save(const QString &application,
     g_object_unref(service);
 
     if (error) {
-        qWarning() << "MauiSecretStore::save:" << error->message;
+        if (!g_error_matches(error, G_IO_ERROR, G_IO_ERROR_CANCELLED))
+            qWarning() << "MauiSecretStore::save:" << error->message;
         g_error_free(error);
         return false;
     }
@@ -194,9 +221,9 @@ bool MauiSecretStore::save(const QString &application,
     return result;
 }
 
-QVariantList MauiSecretStore::findAll(const QString &application,
+QVariantList MauiSecretStore::findAllImpl(const QString &application,
                                       const QString &kind,
-                                      const QVariantMap &attributes) const
+                                      const QVariantMap &attributes, bool loadSecrets, GCancellable *cancellation)
 {
     QVariantMap searchAttributes = attributes;
     searchAttributes.insert(QStringLiteral("application"), application);
@@ -205,7 +232,7 @@ QVariantList MauiSecretStore::findAll(const QString &application,
         return {};
 
     GError *error = nullptr;
-    auto *service = secret_service_get_sync(SECRET_SERVICE_NONE, nullptr, &error);
+    auto *service = secret_service_get_sync(SECRET_SERVICE_NONE, cancellation, &error);
     if (!service) {
         if (error)
             g_error_free(error);
@@ -216,19 +243,20 @@ QVariantList MauiSecretStore::findAll(const QString &application,
     auto *items = secret_service_search_sync(service,
                                              sharedSchema(),
                                              attributesTable,
-                                             static_cast<SecretSearchFlags>(SECRET_SEARCH_ALL | SECRET_SEARCH_UNLOCK | SECRET_SEARCH_LOAD_SECRETS),
-                                             nullptr,
+                                             static_cast<SecretSearchFlags>(loadSecrets ? (SECRET_SEARCH_ALL | SECRET_SEARCH_UNLOCK | SECRET_SEARCH_LOAD_SECRETS) : SECRET_SEARCH_ALL),
+                                             cancellation,
                                              &error);
     g_hash_table_unref(attributesTable);
 
     QVariantList result;
     if (error) {
-        qWarning() << "MauiSecretStore::findAll:" << error->message;
+        if (!g_error_matches(error, G_IO_ERROR, G_IO_ERROR_CANCELLED))
+            qWarning() << "MauiSecretStore::findAll:" << error->message;
         g_error_free(error);
     } else {
         for (auto *item = items; item; item = item->next) {
             auto *secretItem = SECRET_ITEM(item->data);
-            auto *value = secret_item_get_secret(secretItem);
+            auto *value = loadSecrets ? secret_item_get_secret(secretItem) : nullptr;
             auto *itemAttributes = secret_item_get_attributes(secretItem);
             auto entry = attributesFromItem(itemAttributes);
             if (value) {
@@ -259,9 +287,9 @@ QVariantMap MauiSecretStore::find(const QString &application,
     return result;
 }
 
-bool MauiSecretStore::remove(const QString &application,
+bool MauiSecretStore::removeImpl(const QString &application,
                              const QString &kind,
-                             const QVariantMap &attributes)
+                             const QVariantMap &attributes, GCancellable *cancellation)
 {
     QVariantMap storedAttributes = attributes;
     storedAttributes.insert(QStringLiteral("application"), application);
@@ -270,7 +298,7 @@ bool MauiSecretStore::remove(const QString &application,
         return false;
 
     GError *error = nullptr;
-    auto *service = secret_service_get_sync(SECRET_SERVICE_NONE, nullptr, &error);
+    auto *service = secret_service_get_sync(SECRET_SERVICE_NONE, cancellation, &error);
     if (!service) {
         if (error)
             g_error_free(error);
@@ -278,12 +306,13 @@ bool MauiSecretStore::remove(const QString &application,
     }
 
     auto *attributesTable = attributeTable(storedAttributes);
-    const bool result = secret_service_clear_sync(service, sharedSchema(), attributesTable, nullptr, &error);
+    const bool result = secret_service_clear_sync(service, sharedSchema(), attributesTable, cancellation, &error);
     g_hash_table_unref(attributesTable);
     g_object_unref(service);
 
     if (error) {
-        qWarning() << "MauiSecretStore::remove:" << error->message;
+        if (!g_error_matches(error, G_IO_ERROR, G_IO_ERROR_CANCELLED))
+            qWarning() << "MauiSecretStore::remove:" << error->message;
         g_error_free(error);
         return false;
     }
@@ -377,4 +406,98 @@ bool MauiSecretStore::migrateLegacy(const QString &legacySchema,
     }
 
     return success;
+}
+
+bool MauiSecretStore::save(const QString &application, const QString &kind, const QVariantMap &attributes, const QString &secret, const QString &label)
+{
+    const bool saved = saveImpl(application, kind, attributes, secret, label);
+    if (saved)
+        Q_EMIT credentialsChanged(application, kind, attributes);
+    return saved;
+}
+
+bool MauiSecretStore::remove(const QString &application, const QString &kind, const QVariantMap &attributes)
+{
+    const bool removed = removeImpl(application, kind, attributes);
+    if (removed)
+        Q_EMIT credentialsChanged(application, kind, attributes);
+    return removed;
+}
+
+QVariantList MauiSecretStore::findAll(const QString &application, const QString &kind, const QVariantMap &attributes) const
+{
+    return findAllImpl(application, kind, attributes, true);
+}
+
+quint64 MauiSecretStore::enqueue(std::function<QVariant(GCancellable *)> operation, std::function<void(const QVariant &)> completion)
+{
+    // Zero reports a full queue; never silently discard credential writes.
+    if (m_shuttingDown || m_requests.size() >= 512)
+        return 0;
+    const auto id = ++m_nextRequest;
+    m_requests.enqueue(Request{id, std::move(operation), std::move(completion)});
+    startNextRequest();
+    return id;
+}
+
+void MauiSecretStore::startNextRequest()
+{
+    if (m_shuttingDown || m_requestRunning || m_requests.isEmpty())
+        return;
+    m_requestRunning = true;
+    auto request = m_requests.dequeue();
+    const auto cancellation = makeCancellation();
+    m_activeCancellation = cancellation;
+    auto *watcher = new QFutureWatcher<QVariant>(this);
+    connect(watcher, &QFutureWatcher<QVariant>::finished, this, [this, watcher, id = request.id, completion = std::move(request.completion)]() {
+        const auto result = watcher->result();
+        watcher->deleteLater();
+        m_activeCancellation.reset();
+        m_requestRunning = false;
+        if (completion)
+            completion(result);
+        Q_EMIT requestFinished(id, result);
+        startNextRequest();
+    });
+    watcher->setFuture(QtConcurrent::run([operation = std::move(request.operation), cancellation]() {
+        return operation(cancellation.get());
+    }));
+}
+
+quint64 MauiSecretStore::findAsync(const QString &application, const QString &kind, const QVariantMap &attributes)
+{
+    return enqueue([application, kind, attributes](GCancellable *cancellation) -> QVariant {
+        const auto entries = findAllImpl(application, kind, attributes, true, cancellation);
+        auto result = entries.isEmpty() ? QVariantMap{} : entries.first().toMap();
+        result.insert(QStringLiteral("found"), !entries.isEmpty());
+        return result;
+    });
+}
+
+quint64 MauiSecretStore::findAllAsync(const QString &application, const QString &kind, const QVariantMap &attributes)
+{
+    return enqueue([application, kind, attributes](GCancellable *cancellation) -> QVariant { return findAllImpl(application, kind, attributes, true, cancellation); });
+}
+
+quint64 MauiSecretStore::findMetadataAsync(const QString &application, const QString &kind, const QVariantMap &attributes)
+{
+    return enqueue([application, kind, attributes](GCancellable *cancellation) -> QVariant { return findAllImpl(application, kind, attributes, false, cancellation); });
+}
+
+quint64 MauiSecretStore::saveAsync(const QString &application, const QString &kind, const QVariantMap &attributes, const QString &secret, const QString &label)
+{
+    return enqueue([application, kind, attributes, secret, label](GCancellable *cancellation) -> QVariant { return saveImpl(application, kind, attributes, secret, label, cancellation); },
+        [this, application, kind, attributes](const QVariant &result) {
+            if (result.toBool())
+                Q_EMIT credentialsChanged(application, kind, attributes);
+        });
+}
+
+quint64 MauiSecretStore::removeAsync(const QString &application, const QString &kind, const QVariantMap &attributes)
+{
+    return enqueue([application, kind, attributes](GCancellable *cancellation) -> QVariant { return removeImpl(application, kind, attributes, cancellation); },
+        [this, application, kind, attributes](const QVariant &result) {
+            if (result.toBool())
+                Q_EMIT credentialsChanged(application, kind, attributes);
+        });
 }

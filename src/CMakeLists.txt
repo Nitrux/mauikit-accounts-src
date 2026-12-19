@@ -71,6 +71,7 @@ target_link_libraries(MauiKitAccounts${MAUI_MAJOR_VERSION}
     MauiKit${MAUI_MAJOR_VERSION}
     Qt${QT_MAJOR_VERSION}::Sql
     Qt${QT_MAJOR_VERSION}::Core
+    Qt${QT_MAJOR_VERSION}::Concurrent
     KF${KF_MAJOR_VERSION}::CoreAddons
     PkgConfig::libsecret)
 
